@@ -1,7 +1,10 @@
+version: "2"
 linters:
-  disable-all: true
-  presets:
-    - format
-run:
-  skip-dirs:
-    - vendor
+  default: none
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  exclusions:
+    paths:
+      - vendor
