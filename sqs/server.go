@@ -19,8 +19,8 @@ import (
 	"github.com/aws/aws-sdk-go/aws/session"
 	"github.com/aws/aws-sdk-go/service/sqs"
 	"github.com/aws/aws-sdk-go/service/sqs/sqsiface"
+	"github.com/hdtradeservices/go-aws-msg/retryer"
 	msg "github.com/hdtradeservices/go-msg"
-	"github.com/zerofox-oss/go-aws-msg/retryer"
 )
 
 func init() {

@@ -79,7 +79,7 @@ func TestServer_Serve(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
 	if err := mockSQS.WaitForAllDeletes(ctx); err != nil {
-		t.Errorf(err.Error())
+		t.Errorf("%v", err)
 	}
 }
 
@@ -90,7 +90,7 @@ func TestServer_Serve_retries(t *testing.T) {
 		t.Logf("Request: %s\n", b)
 		retries = append(retries, r)
 		w.WriteHeader(403)
-		fmt.Fprintln(w, `<?xml version="1.0"?><ErrorResponse xmlns="http://queue.amazonaws.com/doc/2012-11-05/"><Error><Type>Sender</Type><Code>InvalidClientTokenId</Code><Message>The security token included in the request is invalid.</Message><Detail/></Error><RequestId>ee1c20d5-2537-5e47-97b1-73909c83231a</RequestId></ErrorResponse>`)
+		fmt.Fprintln(w, `{"__type":"InvalidClientTokenId","message":"The security token included in the request is invalid."}`)
 	}))
 	defer ts.Close()
 
@@ -160,7 +160,7 @@ func TestServer_Concurrency(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
 	if err := mockSQS.WaitForAllDeletes(ctx); err != nil {
-		t.Fatalf(err.Error())
+		t.Fatalf("%v", err)
 	}
 }
 
@@ -181,7 +181,7 @@ func TestServer_ServeFailingReceiver(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
 	if err := mockSQS.WaitForVisibilityTimeouts(ctx); err != nil {
-		t.Errorf(err.Error())
+		t.Errorf("%v", err)
 	}
 }
 
